@@ -13,6 +13,7 @@ import { useSelector } from "react-redux";
 
 const AppliedJob = () => {
   const { allAppliedJobs } = useSelector((store) => store.job);
+
   return (
     <div>
       <Table>
@@ -27,13 +28,21 @@ const AppliedJob = () => {
         </TableHeader>
         <TableBody>
           {allAppliedJobs.length <= 0 ? (
-            <span>You have not applied any job yet. </span>
+            <TableRow>
+              <TableCell colSpan={4} className="text-center text-gray-500">
+                You have not applied to any jobs yet.
+              </TableCell>
+            </TableRow>
           ) : (
             allAppliedJobs.map((appliedJob) => (
               <TableRow key={appliedJob._id}>
-                <TableCell>{appliedJob?.createdAt.split("T")[0]}</TableCell>
-                <TableCell>{appliedJob.job?.title}</TableCell>
-                <TableCell>{appliedJob.job?.company.name}</TableCell>
+                <TableCell>
+                  {appliedJob?.createdAt?.split("T")[0] || "N/A"}
+                </TableCell>
+                <TableCell>{appliedJob.job?.title || "N/A"}</TableCell>
+                <TableCell>
+                  {appliedJob.job?.company?.name || "N/A"}
+                </TableCell>
                 <TableCell className="text-right">
                   <Badge
                     className={`${
@@ -44,9 +53,8 @@ const AppliedJob = () => {
                         : "bg-gray-500"
                     }`}
                   >
-                    {" "}
-                    {appliedJob?.status}
-                  </Badge>{" "}
+                    {appliedJob?.status || "pending"}
+                  </Badge>
                 </TableCell>
               </TableRow>
             ))
